@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magpie · Confidentialité</title>
+<style>
+  :root {
+    --bg: #F6F5F2; --surface: #FFFFFF; --ink: #16181A; --secondary: #5F6367; --accent: #00783F; --line: #E3E0DA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111213; --surface: #1C1D1F; --ink: #F2F1EE; --secondary: #A3A6AA; --accent: #5BD08A; --line: #343639; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 21px; margin: 36px 0 8px; }
+  p, li { color: var(--ink); }
+  .lead { color: var(--secondary); font-size: 19px; margin: 0 0 24px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--secondary); font-weight: 600; }
+  a { color: var(--accent); }
+  .muted { color: var(--secondary); font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Confidentialité</h1>
+  <p class="lead">Magpie trouve la station la moins chère, détour compris. Il le fait sans compte, sans publicité et sans pistage. Ta position sert à la recherche, et à rien d'autre.</p>
+
+  <h2>En bref</h2>
+  <ul>
+    <li>Ta position n'est <strong>jamais enregistrée</strong>, ni sur ton iPhone ni chez nous.</li>
+    <li>Pas de compte, pas de publicité, pas d'outil d'analyse, pas de revente de données.</li>
+    <li>Ton garage, ton carnet de pleins et tes économies restent sur ton iPhone (et dans ton iCloud, que nous ne voyons pas).</li>
+    <li>Gardé chez nous, et seulement si tu t'en sers : tes alertes de prix et tes avis anonymes sur les stations.</li>
+    <li>Tes habitudes (les stations où tu vas) et les photos de ta carte grise ne quittent jamais ton iPhone.</li>
+  </ul>
+
+  <h2>Ce qui quitte ton iPhone</h2>
+  <div class="card">
+    <table>
+      <tr><th>Quoi</th><th>Vers qui</th><th>Pourquoi</th></tr>
+      <tr><td>La position de ta recherche (ou la ville choisie)</td><td>API publique des prix des carburants (data.economie.gouv.fr, ministère de l'Économie)</td><td>Trouver les stations autour de toi. Envoyée au moment de la recherche, jamais enregistrée par Magpie.</td></tr>
+      <tr><td>Des numéros de stations</td><td>Annuaire prix-carburants.2aaz.fr</td><td>Afficher le nom et l'enseigne des stations.</td></tr>
+      <tr><td>Un numéro de département ou de station</td><td>Notre base de prix (Supabase, hébergée en France)</td><td>L'évolution des prix et la moyenne du département.</td></tr>
+      <tr><td>Le texte de ta recherche de modèle</td><td>Catalogue ADEME (data.ademe.fr)</td><td>Retrouver la consommation du modèle.</td></tr>
+      <tr><td>Tes notes et signalements d'une station (rupture, fermeture), si tu en donnes</td><td>Notre base (Supabase, hébergée en France), avec un identifiant aléatoire créé par l'app</td><td>Prévenir les autres conducteurs. Aucun nom, aucun compte, aucune position.</td></tr>
+      <tr><td>Les numéros de tes stations favorites, si tu actives « Ta station baisse »</td><td>Notre base, avec l'identifiant de notification</td><td>T'envoyer l'alerte quand leur prix baisse.</td></tr>
+    </table>
+  </div>
+
+  <h2>Les alertes de prix</h2>
+  <p>Si tu actives une alerte, nous gardons l'identifiant de notification de ton iPhone (fourni par Apple), le département, le carburant et le seuil que tu as choisis. Rien d'autre : ni nom, ni adresse, ni position. Ces informations servent uniquement à t'envoyer l'alerte, une fois par jour au plus. Désactiver l'alerte dans l'app les supprime aussitôt ; elles le sont aussi d'elles-mêmes si ton iPhone n'accepte plus les notifications de Magpie.</p>
+
+  <h2>Sur ton iPhone</h2>
+  <p>Tes véhicules, ton carnet de pleins, tes habitudes, tes économies, tes trajets, tes remises et tes réglages sont enregistrés sur ton iPhone. Si iCloud est activé, ils sont sauvegardés dans ton propre iCloud, géré par Apple, pour les retrouver sur un nouvel appareil. Les trajets partis de « Ma position » sont enregistrés sans coordonnées.</p>
+
+  <h2>Les données utilisées</h2>
+  <p>Prix des carburants : <a href="https://www.prix-carburants.gouv.fr">prix-carburants.gouv.fr</a>, ministère de l'Économie, sous Licence Ouverte Etalab. Véhicules : ADEME, Car Labelling. Ces données publiques ne contiennent aucune information sur toi.</p>
+
+  <h2>Tes droits</h2>
+  <p>Tu peux supprimer à tout moment ce que Magpie garde de toi : désactive les alertes dans l'app (Réglages › Alertes de prix) et efface tes habitudes (Réglages › Mes habitudes). Pour effacer tes avis anonymes, écris-nous. Supprimer l'app efface tout ce qu'elle a enregistré sur ton iPhone. Pour toute question, ou pour exercer tes droits (RGPD), écris-nous à l'adresse ci-dessous.</p>
+
+  <h2>Contact</h2>
+  <p>Selim Usenmez, éditeur de Magpie : <a href="mailto:contact.magpiecarburant.app@gmail.com">contact.magpiecarburant.app@gmail.com</a></p>
+
+  <p class="muted">Dernière mise à jour : 15 décembre 2026.</p>
+</main>
+</body>
+</html>
