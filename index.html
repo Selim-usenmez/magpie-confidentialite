@@ -11,7 +11,7 @@
   @media (prefers-color-scheme: dark) {
     :root { --bg: #111213; --surface: #1C1D1F; --ink: #F2F1EE; --secondary: #A3A6AA; --accent: #5BD08A; --line: #343639; }
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; overflow-wrap: anywhere; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -22,7 +22,7 @@
   p, li { color: var(--ink); }
   .lead { color: var(--secondary); font-size: 19px; margin: 0 0 24px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; }
   th, td { text-align: left; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   tr:last-child td { border-bottom: 0; }
   th { color: var(--secondary); font-weight: 600; }
@@ -33,46 +33,60 @@
 <body>
 <main>
   <h1>Confidentialité</h1>
-  <p class="lead">Magpie trouve la station la moins chère, détour compris. Il le fait sans compte, sans publicité et sans pistage. Ta position sert à la recherche, et à rien d'autre.</p>
+  <p class="lead">Sur iPhone et Android, Magpie compare le coût du plein avec le détour. Tu peux chercher une ville sans donner accès à ta position.</p>
 
   <h2>En bref</h2>
   <ul>
-    <li>Ta position n'est <strong>jamais enregistrée</strong>, ni sur ton iPhone ni chez nous.</li>
-    <li>Pas de compte, pas de publicité, pas d'outil d'analyse, pas de revente de données.</li>
-    <li>Ton garage, ton carnet de pleins et tes économies restent sur ton iPhone (et dans ton iCloud, que nous ne voyons pas).</li>
-    <li>Gardé chez nous, et seulement si tu t'en sers : tes alertes de prix et tes avis anonymes sur les stations.</li>
-    <li>Tes habitudes (les stations où tu vas) et les photos de ta carte grise ne quittent jamais ton iPhone.</li>
+    <li>Pour chercher autour de toi, Magpie utilise la position fournie par ton téléphone. Tu peux modifier cette autorisation dans ses réglages.</li>
+    <li>Le cache des prix conserve les stations et les prix de la zone recherchée, sans le point de recherche.</li>
+    <li>Le garage et les pleins sont enregistrés sur ton téléphone. Les sauvegardes dépendent de ton système et de tes réglages.</li>
+    <li>Les alertes et les avis utilisent des identifiants techniques. Magpie fonctionne sans compte Magpie.</li>
   </ul>
 
-  <h2>Ce qui quitte ton iPhone</h2>
+  <h2>Ce qui quitte ton téléphone</h2>
+  <p>Les services contactés dépendent des fonctions que tu utilises. Ils peuvent recevoir des informations de connexion, comme ton adresse IP. Les versions de test distribuées avant le 22 décembre 2026 envoient la zone de recherche sans l’arrondir.</p>
   <div class="card">
     <table>
       <tr><th>Quoi</th><th>Vers qui</th><th>Pourquoi</th></tr>
-      <tr><td>La position de ta recherche (ou la ville choisie)</td><td>API publique des prix des carburants (data.economie.gouv.fr, ministère de l'Économie)</td><td>Trouver les stations autour de toi. Envoyée au moment de la recherche, jamais enregistrée par Magpie.</td></tr>
+      <tr><td>Zone de recherche ou zones le long du trajet, arrondies à environ 100 m</td><td>API des prix (data.economie.gouv.fr)</td><td>Trouver les stations. La zone peut révéler ta position.</td></tr>
+      <tr><td>Sur iPhone, zone de recherche de bornes de recharge, arrondie à environ 100 m</td><td>ODRÉ (odre.opendatasoft.com)</td><td>Afficher les bornes proches.</td></tr>
+      <tr><td>Sur iPhone, recherche de lieu, départ, étapes et destination</td><td>Services cartographiques Apple</td><td>Afficher la carte, trouver une ville et calculer un trajet ou un détour.</td></tr>
+      <tr><td>Sur Android, ville saisie et points du trajet</td><td>Géoplateforme IGN (data.geopf.fr)</td><td>Trouver une ville et calculer un itinéraire.</td></tr>
+      <tr><td>Sur Android, coordonnées de la recherche</td><td>Service de géocodage du téléphone</td><td>Identifier la commune.</td></tr>
+      <tr><td>Sur Android, zone affichée sur la carte</td><td>OpenFreeMap</td><td>Charger le fond de carte avec MapLibre.</td></tr>
+      <tr><td>Destination choisie pour le guidage</td><td>Application de navigation sélectionnée</td><td>Ouvrir l’itinéraire à ta demande.</td></tr>
       <tr><td>Des numéros de stations</td><td>Annuaire prix-carburants.2aaz.fr</td><td>Afficher le nom et l'enseigne des stations.</td></tr>
       <tr><td>Un numéro de département ou de station</td><td>Notre base de prix (Supabase, hébergée en France)</td><td>L'évolution des prix et la moyenne du département.</td></tr>
+
       <tr><td>Le texte de ta recherche de modèle</td><td>Catalogue ADEME (data.ademe.fr)</td><td>Retrouver la consommation du modèle.</td></tr>
-      <tr><td>Tes notes et signalements d'une station (rupture, fermeture), si tu en donnes</td><td>Notre base (Supabase, hébergée en France), avec un identifiant aléatoire créé par l'app</td><td>Prévenir les autres conducteurs. Aucun nom, aucun compte, aucune position.</td></tr>
+      <tr><td>Tes notes et signalements d'une station (rupture, fermeture), si tu en donnes</td><td>Notre base (Supabase, hébergée en France), avec un identifiant aléatoire créé par l'app</td><td>Prévenir les autres conducteurs.</td></tr>
       <tr><td>Les numéros de tes stations favorites, si tu actives « Ta station baisse »</td><td>Notre base, avec l'identifiant de notification</td><td>T'envoyer l'alerte quand leur prix baisse.</td></tr>
     </table>
   </div>
 
-  <h2>Les alertes de prix</h2>
-  <p>Si tu actives une alerte, nous gardons l'identifiant de notification de ton iPhone (fourni par Apple), le département, le carburant et le seuil que tu as choisis. Rien d'autre : ni nom, ni adresse, ni position. Ces informations servent uniquement à t'envoyer l'alerte, une fois par jour au plus. Désactiver l'alerte dans l'app les supprime aussitôt ; elles le sont aussi d'elles-mêmes si ton iPhone n'accepte plus les notifications de Magpie.</p>
+  <h2>Le véhicule</h2>
+  <p>La lecture de la carte grise se fait sur ton téléphone. Quand tu choisis de conserver les informations du véhicule, elles rejoignent ton garage.</p>
+  <p>La plaque que tu saisis ou que Magpie lit sur la carte grise n’est pas envoyée à un service de recherche. Des versions de test précédentes proposaient une recherche en ligne par plaque, à ta demande. Elle passait par notre service Supabase, puis par apiplaqueimmatriculation.com. Notre base ne gardait ni la plaque ni le résultat.</p>
 
+  <h2>Les avis et les signalements</h2>
+  <p>Notre base enregistre une empreinte de l’identifiant créé par l’app avec la station et ton avis. Les signalements sont comptés pendant 24 heures puis supprimés lors du nettoyage quotidien une fois qu’ils ont plus de 30 jours. Les notes des 12 derniers mois entrent dans la moyenne. Les plus anciennes sont supprimées lors du nettoyage quotidien.</p>
+  <p>Pour limiter les abus, quand l’app envoie un avis, ou enregistre ou met à jour une alerte, ton adresse IP sert à calculer une empreinte, gardée 24 heures au plus dans notre base.</p>
+  <h2>Les alertes de prix</h2>
+  <p>Si tu actives une alerte, nous enregistrons le jeton de notification fourni par Apple sur iPhone ou par Firebase Cloud Messaging de Google sur Android, le carburant et, selon l’alerte, le département et le seuil ou les stations suivies et leur prix de référence. Pour limiter les doublons, le service peut conserver un reçu technique avec le jeton, le jour, l’état de l’envoi et, pour une station, son numéro et son prix. Les reçus des jours précédents sont supprimés au prochain rapprochement du service. Sur Android, une alerte que l’app n’a pas renouvelée depuis 180 jours est supprimée.</p>
   <h2>Sur ton iPhone</h2>
-  <p>Tes véhicules, ton carnet de pleins, tes habitudes, tes économies, tes trajets, tes remises et tes réglages sont enregistrés sur ton iPhone. Si iCloud est activé, ils sont sauvegardés dans ton propre iCloud, géré par Apple, pour les retrouver sur un nouvel appareil. Les trajets partis de « Ma position » sont enregistrés sans coordonnées.</p>
+  <p>Tu peux conserver tes véhicules, tes habitudes et tes réglages sur l’iPhone. Si iCloud est activé, Magpie peut synchroniser ton garage et tes pleins, tes trajets récents et favoris, tes remises, tes paramètres d’alerte, tes stations favorites et tes filtres enregistrés. Pour « Ma position », les trajets enregistrés ne conservent pas les coordonnées du point de départ. Les lieux que tu choisis peuvent en revanche être enregistrés.</p>
+  <h2>Sur Android</h2>
+  <p>Android peut sauvegarder tes préférences et les transférer vers un autre appareil. Elles comprennent notamment ton garage et le plein en attente de confirmation. Si tu exportes ton carnet de pleins, le fichier peut contenir des informations sur tes véhicules, dont leur plaque. Tu choisis où le conserver et avec qui le partager.</p>
 
   <h2>Les données utilisées</h2>
   <p>Prix des carburants : <a href="https://www.prix-carburants.gouv.fr">prix-carburants.gouv.fr</a>, ministère de l'Économie, sous Licence Ouverte Etalab. Véhicules : ADEME, Car Labelling. Ces données publiques ne contiennent aucune information sur toi.</p>
 
   <h2>Tes droits</h2>
-  <p>Tu peux supprimer à tout moment ce que Magpie garde de toi : désactive les alertes dans l'app (Réglages › Alertes de prix) et efface tes habitudes (Réglages › Mes habitudes). Pour effacer tes avis anonymes, écris-nous. Supprimer l'app efface tout ce qu'elle a enregistré sur ton iPhone. Pour toute question, ou pour exercer tes droits (RGPD), écris-nous à l'adresse ci-dessous.</p>
-
+  <p>Pour arrêter les alertes, désactive-les dans l’app avec une connexion réseau. Cette action demande la suppression des abonnements au serveur. Les reçus techniques suivent le calendrier indiqué ci-dessus. Sur iPhone, tu peux effacer tes habitudes dans les réglages. Supprimer l’application ne supprime pas automatiquement les données du serveur ni les sauvegardes Apple ou Google. Pour toute question ou demande de suppression, écris-nous à l’adresse ci-dessous.</p>
   <h2>Contact</h2>
   <p>Selim Usenmez, éditeur de Magpie : <a href="mailto:contact.magpiecarburant.app@gmail.com">contact.magpiecarburant.app@gmail.com</a></p>
 
-  <p class="muted">Dernière mise à jour : 15 décembre 2026.</p>
+  <p class="muted">Dernière mise à jour : 22 décembre 2026.</p>
 </main>
 </body>
 </html>
