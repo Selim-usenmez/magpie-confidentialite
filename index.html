@@ -50,11 +50,13 @@
       <tr><th>Quoi</th><th>Vers qui</th><th>Pourquoi</th></tr>
       <tr><td>Zone de recherche ou zones le long du trajet, arrondies à environ 100 m</td><td>API des prix (data.economie.gouv.fr)</td><td>Trouver les stations. La zone peut révéler ta position.</td></tr>
       <tr><td>Sur iPhone, zone de recherche de bornes de recharge, arrondie à environ 100 m</td><td>ODRÉ (odre.opendatasoft.com)</td><td>Afficher les bornes proches.</td></tr>
-      <tr><td>Sur iPhone, recherche de lieu, départ, étapes et destination</td><td>Services cartographiques Apple</td><td>Afficher la carte, trouver une ville et calculer un trajet ou un détour.</td></tr>
+      <tr><td>Sur iPhone, recherche de lieu, départ, étapes et destination</td><td>Services cartographiques Apple</td><td>Afficher la carte, trouver une ville et calculer un trajet ou un détour. Un trajet depuis « Ma position » utilise ta position exacte.</td></tr>
+      <tr><td>Sur iPhone, position de ta recherche</td><td>Service de géocodage Apple</td><td>Afficher le nom de la commune.</td></tr>
       <tr><td>Sur Android, ville saisie et points du trajet</td><td>Géoplateforme IGN (data.geopf.fr)</td><td>Trouver une ville et calculer un itinéraire.</td></tr>
       <tr><td>Sur Android, coordonnées de la recherche</td><td>Service de géocodage du téléphone</td><td>Identifier la commune.</td></tr>
       <tr><td>Sur Android, zone affichée sur la carte</td><td>OpenFreeMap</td><td>Charger le fond de carte avec MapLibre.</td></tr>
       <tr><td>Destination choisie pour le guidage</td><td>Application de navigation sélectionnée</td><td>Ouvrir l’itinéraire à ta demande.</td></tr>
+      <tr><td>Les numéros des stations affichées et le carburant choisi</td><td>Notre base (Supabase, hébergée en France)</td><td>Afficher les avis et les signalements des conducteurs. Cette lecture n’est pas enregistrée dans notre base.</td></tr>
       <tr><td>Des numéros de stations</td><td>Annuaire prix-carburants.2aaz.fr</td><td>Afficher le nom et l'enseigne des stations.</td></tr>
       <tr><td>Un numéro de département ou de station</td><td>Notre base de prix (Supabase, hébergée en France)</td><td>L'évolution des prix et la moyenne du département.</td></tr>
 
@@ -70,11 +72,12 @@
 
   <h2>Les avis et les signalements</h2>
   <p>Notre base enregistre une empreinte de l’identifiant créé par l’app avec la station et ton avis. Les signalements sont comptés pendant 24 heures puis supprimés lors du nettoyage quotidien une fois qu’ils ont plus de 30 jours. Les notes des 12 derniers mois entrent dans la moyenne. Les plus anciennes sont supprimées lors du nettoyage quotidien.</p>
-  <p>Pour limiter les abus, quand l’app envoie un avis, ou enregistre ou met à jour une alerte, ton adresse IP sert à calculer une empreinte, gardée 24 heures au plus dans notre base.</p>
+  <p>Pour limiter les abus, quand l’app envoie ou efface un avis, ou enregistre ou met à jour une alerte, ton adresse IP sert à calculer une empreinte, gardée 24 heures au plus dans notre base.</p>
+  <p>Sur iPhone, à partir du build 24, tu peux supprimer dans les réglages les notes et les signalements envoyés depuis cet iPhone. Ils quittent aussitôt notre base. Pour éviter les abus, nous gardons au plus 24 heures le nombre d’envois effacés, sous une empreinte, sans les stations ni le contenu. Supprimer l’app avant de le faire efface l’identifiant qui permet de retrouver tes avis.</p>
   <h2>Les alertes de prix</h2>
-  <p>Si tu actives une alerte, nous enregistrons le jeton de notification fourni par Apple sur iPhone ou par Firebase Cloud Messaging de Google sur Android, le carburant et, selon l’alerte, le département et le seuil ou les stations suivies et leur prix de référence. Pour limiter les doublons, le service peut conserver un reçu technique avec le jeton, le jour, l’état de l’envoi et, pour une station, son numéro et son prix. Les reçus des jours précédents sont supprimés au prochain rapprochement du service. Sur Android, une alerte que l’app n’a pas renouvelée depuis 180 jours est supprimée.</p>
+  <p>Si tu actives une alerte, nous enregistrons le jeton de notification fourni par Apple sur iPhone ou par Firebase Cloud Messaging de Google sur Android, le carburant et, selon l’alerte, le département et le seuil ou les stations suivies et leur prix de référence. Pour limiter les doublons, le service peut conserver un reçu technique avec le jeton, le jour, l’état de l’envoi et, pour une station, son numéro et son prix. Les reçus des jours précédents sont supprimés au prochain rapprochement du service. Sur Android, une alerte que l’app n’a pas renouvelée depuis 180 jours est supprimée. Sur iPhone, une alerte reste enregistrée jusqu’à ce que tu la désactives, ou jusqu’à ce qu’Apple refuse un envoi parce que l’app n’est plus installée.</p>
   <h2>Sur ton iPhone</h2>
-  <p>Tu peux conserver tes véhicules, tes habitudes et tes réglages sur l’iPhone. Si iCloud est activé, Magpie peut synchroniser ton garage et tes pleins, tes trajets récents et favoris, tes remises, tes paramètres d’alerte, tes stations favorites et tes filtres enregistrés. Pour « Ma position », les trajets enregistrés ne conservent pas les coordonnées du point de départ. Les lieux que tu choisis peuvent en revanche être enregistrés.</p>
+  <p>Tu peux conserver tes véhicules, tes habitudes et tes réglages sur l’iPhone. Si iCloud est activé, Magpie peut synchroniser ton garage et tes pleins, tes trajets récents et favoris, tes remises, tes paramètres d’alerte, tes stations favorites et tes filtres enregistrés. Pour « Ma position », les trajets enregistrés ne conservent pas tes coordonnées. Les versions de test jusqu’au build 23 pouvaient les garder, sur ton iPhone et dans ton iCloud, quand « Ma position » était une étape ou l’arrivée. Les lieux que tu choisis peuvent en revanche être enregistrés.</p>
   <h2>Sur Android</h2>
   <p>Android peut sauvegarder tes préférences et les transférer vers un autre appareil. Elles comprennent notamment ton garage et le plein en attente de confirmation. Si tu exportes ton carnet de pleins, le fichier peut contenir des informations sur tes véhicules, dont leur plaque. Tu choisis où le conserver et avec qui le partager.</p>
 
@@ -82,7 +85,7 @@
   <p>Prix des carburants : <a href="https://www.prix-carburants.gouv.fr">prix-carburants.gouv.fr</a>, ministère de l'Économie, sous Licence Ouverte Etalab. Véhicules : ADEME, Car Labelling. Ces données publiques ne contiennent aucune information sur toi.</p>
 
   <h2>Tes droits</h2>
-  <p>Pour arrêter les alertes, désactive-les dans l’app avec une connexion réseau. Cette action demande la suppression des abonnements au serveur. Les reçus techniques suivent le calendrier indiqué ci-dessus. Sur iPhone, tu peux effacer tes habitudes dans les réglages. Supprimer l’application ne supprime pas automatiquement les données du serveur ni les sauvegardes Apple ou Google. Pour toute question ou demande de suppression, écris-nous à l’adresse ci-dessous.</p>
+  <p>Pour arrêter les alertes, désactive-les dans l’app avec une connexion réseau. Cette action demande la suppression des abonnements au serveur. Les reçus techniques suivent le calendrier indiqué ci-dessus. Sur iPhone, tu peux effacer tes habitudes dans les réglages. Supprimer l’application ne supprime pas automatiquement les données du serveur ni les sauvegardes Apple ou Google. Pour toute question ou demande, écris-nous à l’adresse ci-dessous.</p>
   <h2>Contact</h2>
   <p>Selim Usenmez, éditeur de Magpie : <a href="mailto:contact.magpiecarburant.app@gmail.com">contact.magpiecarburant.app@gmail.com</a></p>
 
